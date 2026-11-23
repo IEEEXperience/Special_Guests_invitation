@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IEEE Xperience 2.0 · Ocean of Secrets</title>
+<style>
+:root{--deep:#031a24;--teal:#0d6b73;--foam:#d8f3ee;--pearl:#f4e9d3;--gold:#e8b25a;--coral:#ff7a6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--deep:#031a24}}
+:root[data-theme="dark"]{--deep:#031a24}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--deep);color:var(--foam);font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#0a4a57 0,#06303b 35%,#031a24 70%,#010b10 100%)}
+.rays{position:fixed;inset:0;z-index:0;opacity:.22;background:repeating-conic-gradient(from 200deg at 50% -10%,rgba(216,243,238,.5) 0 3deg,transparent 3deg 11deg);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(30px) skewX(2deg)}}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 24px 76px;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .9s,transform .9s,visibility .9s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.tag{font:600 13px/1.2 system-ui,sans-serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(40px,10vw,104px);line-height:.98;font-weight:400;font-style:italic;letter-spacing:.01em}
+h1 b{display:block;font-style:normal;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.62em;color:var(--gold);margin-top:10px}
+h2{font-size:clamp(28px,6vw,54px);font-weight:400;font-style:italic;color:var(--pearl);margin-bottom:18px}
+p{max-width:600px;font-size:clamp(16px,2.4vw,21px);line-height:1.7}
+em{color:var(--coral)}
+.gname{color:var(--gold);font-style:italic}
+.pearl{width:118px;height:118px;margin-bottom:18px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.vip{margin-top:24px;font:700 12px system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--deep);background:linear-gradient(90deg,var(--gold),var(--pearl));padding:11px 24px;border-radius:30px}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:10px}
+.card{border:1px solid var(--gold);padding:22px 30px;min-width:200px;border-radius:50% 50% 46% 46%/22% 22% 18% 18%;background:rgba(3,26,36,.6)}
+.card small{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.3em;color:var(--coral);margin-bottom:8px}
+.card strong{font-size:clamp(26px,5vw,42px);font-weight:400}
+.list{list-style:none;max-width:560px;text-align:left;font-size:clamp(16px,2.3vw,20px);line-height:1.5}
+.list li{padding:13px 0 13px 44px;border-bottom:1px solid rgba(216,243,238,.15);position:relative}
+.list li::before{content:"";position:absolute;left:6px;top:15px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--pearl) 45%,var(--gold))}
+.sched{list-style:none;width:100%;max-width:640px;text-align:left}
+.sched li{display:grid;grid-template-columns:122px 1fr;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(216,243,238,.15);font-size:clamp(14px,2.2vw,19px)}
+.sched time{font:700 clamp(12px,1.9vw,14px) system-ui,sans-serif;color:var(--deep);background:var(--foam);padding:6px 8px;text-align:center;border-radius:20px}
+.sched li.hl time{background:linear-gradient(90deg,var(--gold),var(--coral))}
+.sched li.hl span{color:var(--gold);font-weight:700}
+.sched li.hl span::after{content:" · special guests";font:600 11px system-ui,sans-serif;color:var(--coral);margin-left:6px}
+.slide.long{justify-content:flex-start;overflow-y:auto;padding-top:56px}
+.pass{position:relative;width:min(92vw,420px);padding:28px 24px;background:var(--pearl);color:var(--deep);margin-top:8px;border-radius:200px 200px 18px 18px/110px 110px 18px 18px;padding-top:56px}
+.pass::before{content:"";position:absolute;inset:8px;border:2px dashed var(--teal);border-radius:inherit;pointer-events:none}
+.pass small{font:700 11px system-ui,sans-serif;letter-spacing:.3em;color:var(--teal);text-transform:uppercase}
+.pass .n{font-size:clamp(26px,6vw,38px);font-weight:700;margin:8px 0}
+.pass .m{font:700 12px system-ui,sans-serif;letter-spacing:.12em}
+.cta{margin-top:24px;font:700 14px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;background:var(--gold);color:var(--deep);padding:16px 30px;border:0;border-radius:40px;cursor:pointer;animation:pulse 2s infinite}
+.cta:focus-visible,nav button:focus-visible,.sound:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,178,90,.6)}60%{box-shadow:0 0 0 16px rgba(232,178,90,0)}}
+.odds{margin-top:18px;color:var(--gold);font:italic 15px Georgia,serif}
+nav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:14px;z-index:5}
+nav button,.sound{background:transparent;border:1px solid var(--gold);color:var(--foam);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:16px}
+nav button:hover,.sound:hover{background:var(--gold);color:var(--deep)}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(216,243,238,.25);transition:.3s}.dots i.on{background:var(--gold);transform:scale(1.3)}
+.tools{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:6;display:flex;gap:8px;align-items:center}
+.tools label{font:600 11px system-ui,sans-serif;letter-spacing:.12em;border:1px solid var(--gold);border-radius:30px;padding:12px 14px;cursor:pointer;text-transform:uppercase}
+.tools input{display:none}
+#gate{position:fixed;inset:0;z-index:20;background:linear-gradient(180deg,#0a4a57,#010b10);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.2s}
+#gate.off{opacity:0;pointer-events:none}
+#gate h1{font-size:clamp(32px,8vw,64px)}
+#gate input{margin-top:22px;width:min(88vw,340px);background:transparent;border:0;border-bottom:2px solid var(--gold);color:var(--foam);font:italic 22px Georgia,serif;text-align:center;padding:8px;outline:none}
+#gate input::placeholder{color:rgba(216,243,238,.45)}
+@media (prefers-reduced-motion:reduce){.rays,.pearl,.cta{animation:none}.slide{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="rays"></div><canvas id="bub"></canvas>
+
+<div id="gate">
+  <div class="tag">A message in a bottle</div>
+  <h1>Dive in, <span class="gname">this one is yours</span></h1>
+  <input id="nm" placeholder="Type your name" maxlength="40" autocomplete="off" aria-label="Your name" required>
+  <div id="err" role="alert" style="display:none;margin-top:12px;font:600 13px system-ui,sans-serif;color:var(--coral)">Please type your name to open the invitation.</div>
+  <button class="cta" id="enter">Break the seal</button>
+</div>
+
+<div class="tools"><label>♪ My track<input type="file" id="file" accept="audio/*"></label><button class="sound" id="mute" title="Sound" aria-label="Toggle sound">♪</button></div>
+
+<section class="slide on">
+  <svg class="pearl" viewBox="0 0 120 120"><defs><radialGradient id="pg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f4e9d3"/><stop offset="1" stop-color="#e8b25a"/></radialGradient></defs><path d="M10 70c0-30 22-52 50-52s50 22 50 52c-10-8-20-8-30 0-6-8-14-8-20 0-6-8-14-8-20 0-10-8-20-8-30 0z" fill="#0d6b73" stroke="#e8b25a" stroke-width="2"/><circle cx="60" cy="68" r="22" fill="url(#pg)"/></svg>
+  <div class="tag">An invitation for</div>
+  <h1><span class="gname">Honored Guest</span><b>IEEE Xperience 2.0</b></h1>
+  <span class="vip">Special guest · Ocean of Secrets</span>
+</section>
+
+<section class="slide">
+  <div class="tag">A word from the organizers</div>
+  <h2>Dear <span class="gname">Honored Guest</span></h2>
+  <p>Beneath the surface lies a world few ever see, and one place is still waiting: <em>yours</em>. IEEE FSEGS Student Branch would be deeply honored to welcome you to <em>IEEE Xperience 2.0</em>, where students compete, learn and grow. Come explore the <em>Ocean of Secrets</em> with us, and let your experience light the way.</p>
+</section>
+
+<section class="slide">
+  <div class="tag">Where to dive</div>
+  <h2>Your arrival</h2>
+  <div class="cards">
+    <div class="card"><small>DATE</small><strong>02 Dec</strong></div>
+    <div class="card"><small>PLACE</small><strong>FSEG Sfax</strong></div>
+  </div>
+  <p style="margin-top:22px">Faculty of Economics and Management of Sfax.<br>Please arrive from <em>14:00</em> for a personal welcome.</p>
+</section>
+
+<section class="slide long">
+  <div class="tag">The voyage</div>
+  <h2>Day schedule</h2>
+  <ul class="sched">
+    <li><time>14:00 – 14:30</time><span>Check-in</span></li>
+    <li class="hl"><time>14:30 – 15:00</time><span>Opening ceremony</span></li>
+    <li><time>15:00 – 15:30</time><span>UI/UX Design</span></li>
+    <li><time>15:30 – 16:00</time><span>Xperience</span></li>
+    <li><time>16:00 – 16:30</time><span>Coffee break</span></li>
+    <li><time>16:30 – 17:00</time><span>Leadership skills</span></li>
+    <li><time>17:00 – 17:45</time><span>Games</span></li>
+    <li class="hl"><time>17:45 – 18:00</time><span>Closing ceremony</span></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="tag">Treasures kept for you</div>
+  <h2>Your privileges</h2>
+  <ul class="list">
+    <li>A personal welcome at check-in.</li>
+    <li>A reserved seat at the opening and closing ceremonies.</li>
+    <li>A chance to meet the IEEE FSEGS Student Branch team.</li>
+    <li>A memento of the day, with our gratitude.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="tag">Your pass to the deep</div>
+  <div class="pass">
+    <small>Special guest</small>
+    <div class="n gname" style="color:var(--teal)">Honored Guest</div>
+    <div class="m">IEEE Xperience 2.0 · 02 Dec · FSEG Sfax</div>
+  </div>
+  <button class="cta" onclick="rsvp()">Confirm my seat</button>
+  <p id="fb" style="display:none;margin-top:14px;font:13px system-ui,sans-serif;opacity:.85">If your email app did not open, write to <b style="color:var(--gold)">fsegs@ieee.tn</b></p>
+  <div class="odds">Fair winds and following seas.</div>
+</section>
+
+<nav><button id="prev" aria-label="Previous">‹</button><div class="dots"></div><button id="next" aria-label="Next">›</button></nav>
+
+<script>
+const S=[...document.querySelectorAll('.slide')],D=document.querySelector('.dots');
+let i=0;S.forEach(()=>D.appendChild(document.createElement('i')));
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));[...D.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+go(0);
+next.onclick=()=>go(i+1);prev.onclick=()=>go(i-1);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+
+/* bubbles */
+const cv=document.getElementById('bub'),cx=cv.getContext('2d');let W,H,B=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let k=0;k<40;k++)B.push({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*7,s:.2+Math.random()*.7,p:Math.random()*6});
+(function f(){cx.clearRect(0,0,W,H);B.forEach(b=>{b.y-=b.s;b.p+=.02;if(b.y<-10){b.y=H+10;b.x=Math.random()*W}
+cx.beginPath();cx.arc(b.x+Math.sin(b.p)*10,b.y,b.r,0,7);cx.strokeStyle='rgba(216,243,238,.35)';cx.lineWidth=1;cx.stroke();
+cx.beginPath();cx.arc(b.x+Math.sin(b.p)*10-b.r*.3,b.y-b.r*.3,b.r*.2,0,7);cx.fillStyle='rgba(255,255,255,.5)';cx.fill()});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})();
+
+function rsvp(){
+  const n=document.querySelector('.pass .gname').textContent;
+  const subject='RSVP confirmed – IEEE Xperience 2.0 – '+n;
+  const body=['Hello IEEE FSEGS Student Branch,','','I confirm my attendance at IEEE Xperience 2.0 (Ocean of Secrets).','','PASS','Special guest: '+n,'Event: IEEE Xperience 2.0','Date: 02 Dec','Venue: FSEG Sfax','Arrival: from 14:00','','Fair winds and following seas.'].join('\n');
+  const a=document.createElement('a');
+  a.href='mailto:fsegs@ieee.tn?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  document.getElementById('fb').style.display='block';
+}
+
+/* ambient sound: deep drone + soft waves + sonar pings */
+let ac,master,timer,on=false,own=null;
+function start(){
+  if(own){own.play();on=true;return}
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const A=ac;master=A.createGain();master.gain.value=0;master.connect(A.destination);
+  master.gain.linearRampToValueAtTime(.85,A.currentTime+4);
+  /* underwater reverb */
+  const rl=A.sampleRate*4,ib=A.createBuffer(2,rl,A.sampleRate);
+  for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let k=0;k<rl;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/rl,2.5)}
+  const cv=A.createConvolver();cv.buffer=ib;const wet=A.createGain();wet.gain.value=.9;cv.connect(wet).connect(master);
+  const send=(n)=>{const g=A.createGain();g.gain.value=.6;n.connect(g).connect(cv);n.connect(master)};
+  /* deep abyss pad (D minor, slow breathing) */
+  const pad=A.createBiquadFilter();pad.type='lowpass';pad.frequency.value=360;pad.Q.value=2;pad.connect(master);
+  [36.7,55,73.4,87.3].forEach((f,k)=>[-6,6].forEach(dt=>{const o=A.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=dt;const g=A.createGain();g.gain.value=.16/(k+1);o.connect(g).connect(pad);o.start()}));
+  const lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=.06;lg.gain.value=160;lf.connect(lg).connect(pad.frequency);lf.start();
+  /* rolling waves: filtered noise with slow swell */
+  const nb=A.createBuffer(1,A.sampleRate*4,A.sampleRate),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;
+  const ns=A.createBufferSource();ns.buffer=nb;ns.loop=true;
+  const nf=A.createBiquadFilter();nf.type='lowpass';nf.frequency.value=650;
+  const ng=A.createGain();ng.gain.value=.07;
+  const wl=A.createOscillator(),wg=A.createGain();wl.frequency.value=.085;wg.gain.value=.06;wl.connect(wg).connect(ng.gain);wl.start();
+  const fl=A.createOscillator(),fg=A.createGain();fl.frequency.value=.085;fg.gain.value=350;fl.connect(fg).connect(nf.frequency);fl.start();
+  ns.connect(nf).connect(ng).connect(master);ns.start();
+  /* voices: whale song, bubbles, mysterious bells */
+  const whale=()=>{const t=A.currentTime,f=[110,130,98,146][Math.floor(Math.random()*4)],o=A.createOscillator(),g=A.createGain(),v=A.createOscillator(),vg=A.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+1.8);o.frequency.exponentialRampToValueAtTime(f*.75,t+4.2);
+    v.frequency.value=5;vg.gain.value=f*.02;v.connect(vg).connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.28,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+4.5);
+    o.connect(g);send(g);o.start(t);v.start(t);o.stop(t+4.6);v.stop(t+4.6)};
+  const bubble=(dt)=>{const t=A.currentTime+dt,f=300+Math.random()*700,o=A.createOscillator(),g=A.createGain();
+    o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.2,t+.09);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+    o.connect(g);send(g);o.start(t);o.stop(t+.15)};
+  const bell=()=>{const t=A.currentTime,f=[587,698,880,1047,1319][Math.floor(Math.random()*5)],o=A.createOscillator(),g=A.createGain();
+    o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+3.5);
+    o.connect(g);send(g);o.start(t);o.stop(t+3.6)};
+  let lastW=A.currentTime;
+  timer=setInterval(()=>{if(!ac||ac!==A)return;const r=Math.random(),n=A.currentTime;
+    if(r<.4){const m=1+Math.floor(Math.random()*4);for(let k=0;k<m;k++)bubble(k*.11+Math.random()*.05)}
+    else if(r<.5&&n-lastW>9){lastW=n;whale()}
+    else if(r<.62)bell()},700);
+  setTimeout(whale,2500);
+  on=true;
+}
+function stop(){if(own)own.pause();if(master)master.gain.linearRampToValueAtTime(0,ac.currentTime+.4);clearInterval(timer);if(ac)setTimeout(()=>{ac.close();ac=null},600);on=false}
+mute.onclick=()=>{on?stop():start();mute.style.opacity=on?1:.4};
+function openGate(){
+  const v=nm.value.trim();
+  if(!v){err.style.display='block';nm.focus();return}
+  document.querySelectorAll('.gname').forEach(e=>e.textContent=v);
+  gate.classList.add('off');start()}
+enter.onclick=openGate;
+nm.addEventListener('keydown',e=>{if(e.key==='Enter')openGate()});
+nm.addEventListener('input',()=>{err.style.display='none'});
+file.onchange=e=>{const f=e.target.files[0];if(!f)return;if(on)stop();own=new Audio(URL.createObjectURL(f));own.loop=true;start();mute.style.opacity=1};
+</script>
+</body>
+</html>
