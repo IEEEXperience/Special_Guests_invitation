@@ -94,7 +94,7 @@ nav button:hover,.sound:hover{background:var(--gold);color:var(--deep)}
   <div class="tag">Where to dive</div>
   <h2>Your arrival</h2>
   <div class="cards">
-    <div class="card"><small>DATE</small><strong>02 Dec</strong></div>
+    <div class="card"><small>DATE</small><strong>05 Dec</strong></div>
     <div class="card"><small>PLACE</small><strong>FSEG Sfax</strong></div>
   </div>
   <p style="margin-top:22px">Faculty of Economics and Management of Sfax.<br>Please arrive from <em>14:00</em> for a personal welcome.</p>
@@ -131,7 +131,7 @@ nav button:hover,.sound:hover{background:var(--gold);color:var(--deep)}
   <div class="pass">
     <small>Special guest</small>
     <div class="n gname" style="color:var(--teal)">Honored Guest</div>
-    <div class="m">IEEE Xperience 2.0 · 02 Dec · FSEG Sfax</div>
+    <div class="m">IEEE Xperience 2.0 · 05 Dec · FSEG Sfax</div>
   </div>
   <button class="cta" onclick="rsvp()">Confirm my seat</button>
   <p id="fb" style="display:none;margin-top:14px;font:13px system-ui,sans-serif;opacity:.85">If your email app did not open, write to <b style="color:var(--gold)">fsegs@ieee.tn</b></p>
@@ -162,7 +162,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(
 function rsvp(){
   const n=document.querySelector('.pass .gname').textContent;
   const subject='RSVP confirmed – IEEE Xperience 2.0 – '+n;
-  const body=['Hello IEEE FSEGS Student Branch,','','I confirm my attendance at IEEE Xperience 2.0 (Ocean of Secrets).','','PASS','Special guest: '+n,'Event: IEEE Xperience 2.0','Date: 02 Dec','Venue: FSEG Sfax','Arrival: from 14:00','','Fair winds and following seas.'].join('\n');
+  const body=['Hello IEEE FSEGS Student Branch,','','I confirm my attendance at IEEE Xperience 2.0 (Ocean of Secrets).','','PASS','Special guest: '+n,'Event: IEEE Xperience 2.0','Date: 05 Dec','Venue: FSEG Sfax','Arrival: from 14:00','','Fair winds and following seas.'].join('\n');
   const a=document.createElement('a');
   a.href='mailto:fsegs@ieee.tn?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
