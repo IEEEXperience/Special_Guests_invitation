@@ -46,6 +46,7 @@ em{color:var(--coral)}
 .pass .n{font-size:clamp(26px,6vw,38px);font-weight:700;margin:8px 0}
 .pass .m{font:700 12px system-ui,sans-serif;letter-spacing:.12em}
 .cta{margin-top:24px;font:700 14px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;background:var(--gold);color:var(--deep);padding:16px 30px;border:0;border-radius:40px;cursor:pointer;animation:pulse 2s infinite}
+.cta:disabled{opacity:.75;animation:none;cursor:default}
 .cta:focus-visible,nav button:focus-visible,.sound:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,178,90,.6)}60%{box-shadow:0 0 0 16px rgba(232,178,90,0)}}
 .odds{margin-top:18px;color:var(--gold);font:italic 15px Georgia,serif}
@@ -133,8 +134,8 @@ nav button:hover,.sound:hover{background:var(--gold);color:var(--deep)}
     <div class="n gname" style="color:var(--teal)">Honored Guest</div>
     <div class="m">IEEE Xperience 2.0 · 05 Dec · FSEG Sfax</div>
   </div>
-  <button class="cta" onclick="rsvp()">Confirm my seat</button>
-  <p id="fb" style="display:none;margin-top:14px;font:13px system-ui,sans-serif;opacity:.85">If your email app did not open, write to <b style="color:var(--gold)">fsegs@ieee.tn</b></p>
+  <button class="cta" id="rsvpBtn" onclick="rsvp()">Confirm my seat</button>
+  <p id="fb" style="display:none;margin-top:14px;font:13px system-ui,sans-serif;opacity:.85;max-width:420px"></p>
   <div class="odds">Fair winds and following seas.</div>
 </section>
 
@@ -159,14 +160,25 @@ cx.beginPath();cx.arc(b.x+Math.sin(b.p)*10,b.y,b.r,0,7);cx.strokeStyle='rgba(216
 cx.beginPath();cx.arc(b.x+Math.sin(b.p)*10-b.r*.3,b.y-b.r*.3,b.r*.2,0,7);cx.fillStyle='rgba(255,255,255,.5)';cx.fill()});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})();
 
+/* RSVP -> Google Sheet (7ott houni el Web app URL mta3 el Apps Script) */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyvDC6yE8eI40xorIuVgE0Qaek_rK9RVhjfay0OKOuzk2iij3joKXCFM_FqWKSOeWsdVQ/exec";
+let sent=false;
 function rsvp(){
+  if(sent)return;
   const n=document.querySelector('.pass .gname').textContent;
-  const subject='RSVP confirmed – IEEE Xperience 2.0 – '+n;
-  const body=['Hello IEEE FSEGS Student Branch,','','I confirm my attendance at IEEE Xperience 2.0 (Ocean of Secrets).','','PASS','Special guest: '+n,'Event: IEEE Xperience 2.0','Date: 05 Dec','Venue: FSEG Sfax','Arrival: from 14:00','','Fair winds and following seas.'].join('\n');
-  const a=document.createElement('a');
-  a.href='mailto:fsegs@ieee.tn?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  document.getElementById('fb').style.display='block';
+  const btn=document.getElementById('rsvpBtn'),fb=document.getElementById('fb');
+  btn.disabled=true;btn.textContent='Sending...';
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({guestName:n,event:'IEEE Xperience 2.0'})})
+  .then(()=>{
+    sent=true;btn.textContent='Seat confirmed ✓';
+    fb.textContent='Thank you, '+n+'. Your seat is confirmed. See you on 05 Dec at FSEG Sfax.';
+    fb.style.display='block';
+  })
+  .catch(()=>{
+    btn.disabled=false;btn.textContent='Confirm my seat';
+    fb.textContent='Connection error. Please try again, or write to fsegs@ieee.tn';
+    fb.style.display='block';
+  });
 }
 
 /* ambient sound: deep drone + soft waves + sonar pings */
